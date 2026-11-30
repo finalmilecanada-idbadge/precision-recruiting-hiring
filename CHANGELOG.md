@@ -349,3 +349,11 @@ Record every meaningful change (headline, CTA wording, layout, campaign launches
 - Winnipeg Flex Routes added (own tile and application link, same wording as Windsor with "Winnipeg proper"; separate tag utm_content=winnipeg_flex). Removes itself with Windsor Flex Routes after FLEX_ROUTES_END.
 - Hero tile and banner button now just say NEW FLEX ROUTES (no city), since more locations may be added; they open every province that has Flex Routes.
 - Province bars show a pulsing "Flex Routes available" pill while closed and Flex Routes is running there.
+
+## 2026-11-30 - v2.38
+- Windsor Hiring Event (Wednesday, Dec 2) added to JOBFAIRS (English and French). The existing job fair system now shows it in three more places: the banner pill + RSVP button and the green tile above Ontario (both already driven by JOBFAIRS), a new green "Windsor Hiring Event - Wednesday, Dec 2 - RSVP" pill beside the Flex Routes pill on the Ontario bar, and a new green "This Wednesday - Hiring Event - RSVP" badge on the standard Windsor tile (not the Flex Routes tile).
+- It removes itself at 3:00 p.m. Eastern Dec 2 (change "end" in JOBFAIRS if the event time is confirmed differently).
+- Analytics: no new event names. The badge on the Windsor tile fires jobfair_rsvp_click with cta_location=location_card and job_fair=windsor_2026-12-02 (banner = peak_banner, tile = province_tile, as before).
+- On phones the province bar now wraps so its pills sit on their own line under the province name.
+- 2026-11-30 (v2.38): Windsor Hiring Event address added (3181 Devon Dr., Windsor, ON N8X 4L3); it shows under the date in the green tile above Ontario.
+- 2026-11-30 (v2.38): Event time 9AM-3PM added to the banner and tile wording; the event now ends at 3:00 p.m. Eastern on Dec 2.

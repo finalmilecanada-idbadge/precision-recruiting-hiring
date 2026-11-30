@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/styles.css?v=2.37">
+<link rel="stylesheet" href="../assets/css/styles.css?v=2.38">
 <link rel="stylesheet" href="../assets/css/sortrun.css?v=2.21">
 <style>.topapply .short{display:none}@media(max-width:559px){.topapply .short{display:inline}.topapply .long{display:none}}</style>
 <script type="application/ld+json">
@@ -561,7 +561,8 @@
    Hamilton se termine à 15 h HE, jeu. 12 nov. Windsor se termine à 15 h HE, ven. 13 nov. « where » (facultatif) = adresse, affichée dans la tuile seulement. */
 var JOBFAIRS = [
   {id:"hamilton_2026-11-12", city:"Hamilton", rsvp:"https://shani.precisiondeliveries.com/jobfair/register/6fe7cf2202b5a1e5", title:"Salon de recrutement \u00e0 Hamilton", when:"jeu. 12 nov., 9\u00a0h \u00e0 15\u00a0h", aria:"Confirmer votre pr\u00e9sence au salon de recrutement de Hamilton du jeudi 12 novembre, de 9\u00a0h \u00e0 15\u00a0h", end:new Date("2026-11-12T20:00:00Z").getTime()},
-  {id:"windsor_2026-11-13", city:"Windsor", rsvp:"https://shani.precisiondeliveries.com/jobfair/register/89287ab86eeff81c", title:"Salon de recrutement \u00e0 Windsor", when:"ven. 13 nov., 9\u00a0h \u00e0 15\u00a0h", where:"3181 Devon Dr., Windsor", aria:"Confirmer votre pr\u00e9sence au salon de recrutement de Windsor du vendredi 13 novembre, de 9\u00a0h \u00e0 15\u00a0h, au 3181 Devon Drive, Windsor", end:new Date("2026-11-13T20:00:00Z").getTime()}
+  {id:"windsor_2026-11-13", city:"Windsor", rsvp:"https://shani.precisiondeliveries.com/jobfair/register/89287ab86eeff81c", title:"Salon de recrutement \u00e0 Windsor", when:"ven. 13 nov., 9\u00a0h \u00e0 15\u00a0h", where:"3181 Devon Dr., Windsor", aria:"Confirmer votre pr\u00e9sence au salon de recrutement de Windsor du vendredi 13 novembre, de 9\u00a0h \u00e0 15\u00a0h, au 3181 Devon Drive, Windsor", end:new Date("2026-11-13T20:00:00Z").getTime()},
+  {id:"windsor_2026-12-02", city:"Windsor", prov:"ON", rsvp:"https://shani.precisiondeliveries.com/jobfair/register/d392223f17dd8d75", title:"Salon de recrutement \u00e0 Windsor", when:"mercredi 2 d\u00e9c., 9\u00a0h \u00e0 15\u00a0h", where:"3181 Devon Dr., Windsor, ON N8X 4L3", bar:"Salon de recrutement \u00e0 Windsor \u00b7 mercredi 2 d\u00e9c. \u00b7 Confirmer", pill:"Ce mercredi \u00b7 Salon de recrutement \u00b7 Confirmer", aria:"Confirmer votre pr\u00e9sence au salon de recrutement de Windsor du mercredi 2 d\u00e9cembre, de 9\u00a0h \u00e0 15\u00a0h, au 3181 Devon Drive, Windsor", end:new Date("2026-12-02T20:00:00Z").getTime()}
 ];
 function activeFairs(){ var n=Date.now(); return JOBFAIRS.filter(function(f){ return n<=f.end; }); }
 /* VIDEO_END : la vidéo de l’Halloween reste retirée (terminée le 31 oct. 2026, 15 h 30 HE). Elle a sa propre date pour que le bandeau serve aux prochains salons. */
@@ -662,7 +663,9 @@ function applyHref(c){ var u=withUtm(c.u); if(c.flex){ try{ var x=new URL(u); if
 CONFIG.provinces.forEach(function(p){
   var box=document.createElement("div"), id="cities-"+p.code;
   var n=p.cities.filter(function(c){ return !c.flex; }).length, hasFlex=flexActive() && p.cities.some(function(c){ return c.flex; });
-  box.innerHTML='<button class="prov" type="button" aria-expanded="false" aria-controls="'+id+'"><span>'+esc(p.name)+'<small>'+n+' '+(n===1?TXT.loc[0]:TXT.loc[1])+'</small></span>'+(hasFlex?'<span class="flexpill">'+esc(TXT.flexAvail)+'</span>':'')+'<span class="chev" aria-hidden="true">&#9662;</span></button><div class="cities lcards" id="'+id+'" hidden></div>';
+  /* Hiring events still running in this province (JOBFAIRS): drive the pill on the province bar and the badge on the matching city tile. */
+  var pf=activeFairs().filter(function(f){ return f.prov===p.code; });
+  box.innerHTML='<button class="prov" type="button" aria-expanded="false" aria-controls="'+id+'"><span>'+esc(p.name)+'<small>'+n+' '+(n===1?TXT.loc[0]:TXT.loc[1])+'</small></span>'+(pf.length?'<span class="eventpill">'+esc(pf[0].bar)+'</span>':'')+(hasFlex?'<span class="flexpill">'+esc(TXT.flexAvail)+'</span>':'')+'<span class="chev" aria-hidden="true">&#9662;</span></button><div class="cities lcards" id="'+id+'" hidden></div>';
   var btn=box.querySelector("button"), list=box.querySelector(".cities");
   p.cities.forEach(function(c,i){
     if (c.flex && !flexActive()) return;                      // Flex Routes leaves by itself after FLEX_ROUTES_END
@@ -670,6 +673,10 @@ CONFIG.provinces.forEach(function(p){
     var card=document.createElement("div"); card.className="lcard"+(c.flex?" flex":"");
     var h='';
     if (c.flex) h+='<span class="newbadge">'+esc(TXT.newb)+'</span>';
+    /* Hiring event badge on the city tile (standard tile only, never the Flex Routes tile). Link + wording come from JOBFAIRS. */
+    var cf=c.flex?null:pf.filter(function(f){ return f.city===c.n; })[0];
+    if (cf) card.className+=" hasfair";
+    if (cf) h+='<a class="newbadge fairbadge" href="'+esc(cf.rsvp)+'" target="_blank" rel="noopener" data-fair="'+esc(cf.id)+'" aria-label="'+esc(cf.aria)+' '+esc(TXT.opens)+'">'+esc(cf.pill)+'</a>';
     h+='<h3 class="lname">'+esc(c.label?TXT[c.label]:c.n)+'</h3>';
     if (c.fit) h+='<p class="fit">'+esc(TXT.fit[c.fit])+'</p>';
     (c.lines||[]).forEach(function(k){ h+='<p class="lline">'+esc(TXT.lines[k])+'</p>'; });
@@ -681,6 +688,7 @@ CONFIG.provinces.forEach(function(p){
     h+='</div>';
     if (c.info) h+='<div class="linfo" id="info-'+pid+'" hidden>'+infoHtml(c,p)+'</div>';
     card.innerHTML=h;
+    var fb=card.querySelector("a.fairbadge"); if(fb) fb.addEventListener("click",function(){ track("jobfair_rsvp_click",{cta_location:"location_card",job_fair:fb.getAttribute("data-fair")}); });
     var ap=card.querySelector("a.lapply"); if(ap) ap.addEventListener("click",function(){ track("application_link_click",{province:p.code,city:cid,job_type:jt}); });
     var ib=card.querySelector(".linfobtn");
     if (ib) ib.addEventListener("click",function(){
