@@ -357,3 +357,9 @@ Record every meaningful change (headline, CTA wording, layout, campaign launches
 - On phones the province bar now wraps so its pills sit on their own line under the province name.
 - 2026-11-30 (v2.38): Windsor Hiring Event address added (3181 Devon Dr., Windsor, ON N8X 4L3); it shows under the date in the green tile above Ontario.
 - 2026-11-30 (v2.38): Event time 9AM-3PM added to the banner and tile wording; the event now ends at 3:00 p.m. Eastern on Dec 2.
+
+## 2026-12-03 - Flex Routes added for 7 more Ontario locations
+- New Flex Routes tiles next to the standard tile for London, Hanover, Oakville, Pickering, Barrie, Orillia and Ottawa (Windsor and Winnipeg already had one). English and French pages.
+- Each tile uses its own Flex application link and tags it utm_content=<city>_flex (for example london_flex), same as Windsor
+- Tiles show "Load out at approximately 10 a.m." (Windsor and Winnipeg keep their existing wording) and the Minivan / SUV chips
+- Same take-down as before: all Flex tiles leave by themselves after FLEX_ROUTES_END (Jan 12, 2027)
