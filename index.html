@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=2.38">
+<link rel="stylesheet" href="assets/css/styles.css?v=2.39">
 <link rel="stylesheet" href="assets/css/sortrun.css?v=2.21">
 <script type="application/ld+json">
 {
@@ -227,6 +227,53 @@
   </div>
 </section>
 
+<!-- ===== DRIVER TYPES: explains Independent Owner Operator vs Broker. Contractor wording only: never "employee", "hire", "wage", "salary" or "benefits". ===== -->
+<section class="band" id="driver-types" aria-labelledby="dt">
+  <div class="wrap">
+    <h2 id="dt">Understand your driver type</h2>
+    <p class="dtq">What kind of driver are you?</p>
+    <div class="dgrid">
+      <details class="isec c1 dcard">
+        <summary><h3>Independent Owner Operator</h3><span class="def">You run your own delivery business and work alone, with no team members, providing delivery services to Precision as a contractor. You can operate as a sole proprietor or a corporation.</span></summary>
+        <ul class="ilist">
+          <li>Use your own vehicle, insurance, fuel and tools</li>
+          <li>Paid per package delivered, and a fuel surcharge may apply</li>
+          <li>Drive the routes yourself, with no team members</li>
+          <li>Prefer to join a broker&rsquo;s team? Ask about our Driver Match Program</li>
+        </ul>
+        <h4 class="need">What you&rsquo;ll need</h4>
+        <ul class="ilist">
+          <li><b>Personal ID:</b> driver&rsquo;s licence, driver&rsquo;s abstract, background check and a second piece of government-issued photo ID</li>
+          <li><b>How you operate:</b> under your SIN as a sole proprietor, or under a registered business (a GST number is required)</li>
+          <li><b>Void cheque:</b> a business cheque for a registered business, or a personal cheque for a sole proprietor</li>
+          <li><b>Insurance:</b> $2 million liability on your certificate of insurance. Cargo coverage varies by terminal</li>
+          <li><b>Workplace coverage:</b> WCB is required in Manitoba and CNESST in Quebec. WSIB is not required in Ontario</li>
+          <li><b>Taxes:</b> you remit your own taxes to the CRA each year</li>
+        </ul>
+      </details>
+      <details class="isec c5 dcard">
+        <summary><h3>Broker</h3><span class="def">You run a delivery business with a team of drivers and vehicles, and bring that team to a Precision terminal.</span></summary>
+        <ul class="ilist">
+          <li>Build and manage your own team of drivers and vehicles</li>
+          <li>Add drivers to your team at one or more terminals</li>
+          <li>Drivers who work on your team are subcontractors</li>
+          <li>A fit if you want to grow a team instead of driving alone</li>
+        </ul>
+        <h4 class="need">What you&rsquo;ll need</h4>
+        <ul class="ilist">
+          <li><b>Onboard your company first:</b> your company must be onboarded before you can build your team</li>
+          <li><b>Personal ID:</b> your name, driver&rsquo;s licence, driver&rsquo;s abstract, background check and a second piece of government-issued photo ID</li>
+          <li><b>Corporation documents:</b> showing you as a shareholder, director or president</li>
+          <li><b>Insurance:</b> $2 million liability, with a certificate of insurance (COI) in the corporation&rsquo;s name. Cargo coverage varies by terminal</li>
+          <li><b>Banking:</b> a void cheque or direct deposit details that match the COI and the corporation</li>
+          <li><b>Workplace coverage:</b> WSIB in Ontario, CNESST in Quebec and WCB in Manitoba</li>
+        </ul>
+      </details>
+    </div>
+    <p class="disc">All Precision driver opportunities are independent contractor relationships, not employment. Pay is per package delivered. Routes, volumes and income are not guaranteed.</p>
+  </div>
+</section>
+
 <!-- ===== LOCATIONS: province -> cities. Edit cities and links in CONFIG ===== -->
 <section class="band" id="locations" aria-labelledby="loc">
   <div class="wrap">
@@ -234,7 +281,7 @@
     <p>Pick your province, then your city. You'll go straight to the application for that location.</p>
     <div class="prov-stack" id="prov-grid"></div>
     <!-- LOCATION LIST FOR SEARCH + AI: plain text so crawlers can read the cities (the picker above is built by JavaScript). KEEP IN SYNC with CONFIG: when a pending link goes live, update this sentence. -->
-    <p class="note" id="loc-list">Application links are live for Ontario (Windsor, London, Hanover, Hamilton, Oakville, Pickering, Barrie, Orillia and Ottawa) and Manitoba (Winnipeg). Applications are closed at this time for Quebec (Montreal and Quebec City).</p>
+    <p class="note" id="loc-list">Application links are live for Ontario (Windsor, London, Hanover, Hamilton, Oakville, Pickering, Barrie, Orillia and Ottawa) and Manitoba (Winnipeg). Applications are closed at this time for Quebec (Montreal and Quebec City). Application links are coming soon for Quebec rural locations (Sainte-Sophie, Sainte-Adèle, Saint-Lin-Laurentides, Saint-Hippolyte, Saint-Sauveur / Prévost).</p>
     <div class="card match" id="driver-match">
       <div>
         <h3>Consider our Driver Match Program</h3>
@@ -325,53 +372,6 @@
       </div>
       <p class="again-row"><button class="btn btn-ghost rb" id="again" type="button">Build another</button></p>
     </div>
-  </div>
-</section>
-
-<!-- ===== DRIVER TYPES: explains Independent Owner Operator vs Broker. Contractor wording only: never "employee", "hire", "wage", "salary" or "benefits". ===== -->
-<section class="band" id="driver-types" aria-labelledby="dt">
-  <div class="wrap">
-    <h2 id="dt">Understand your driver type</h2>
-    <p class="dtq">What kind of driver are you?</p>
-    <div class="dgrid">
-      <details class="isec c1 dcard">
-        <summary><h3>Independent Owner Operator</h3><span class="def">You run your own delivery business and work alone, with no team members, providing delivery services to Precision as a contractor. You can operate as a sole proprietor or a corporation.</span></summary>
-        <ul class="ilist">
-          <li>Use your own vehicle, insurance, fuel and tools</li>
-          <li>Paid per package delivered, and a fuel surcharge may apply</li>
-          <li>Drive the routes yourself, with no team members</li>
-          <li>Prefer to join a broker&rsquo;s team? Ask about our Driver Match Program</li>
-        </ul>
-        <h4 class="need">What you&rsquo;ll need</h4>
-        <ul class="ilist">
-          <li><b>Personal ID:</b> driver&rsquo;s licence, driver&rsquo;s abstract, background check and a second piece of government-issued photo ID</li>
-          <li><b>How you operate:</b> under your SIN as a sole proprietor, or under a registered business (a GST number is required)</li>
-          <li><b>Void cheque:</b> a business cheque for a registered business, or a personal cheque for a sole proprietor</li>
-          <li><b>Insurance:</b> $2 million liability on your certificate of insurance. Cargo coverage varies by terminal</li>
-          <li><b>Workplace coverage:</b> WCB is required in Manitoba and CNESST in Quebec. WSIB is not required in Ontario</li>
-          <li><b>Taxes:</b> you remit your own taxes to the CRA each year</li>
-        </ul>
-      </details>
-      <details class="isec c5 dcard">
-        <summary><h3>Broker</h3><span class="def">You run a delivery business with a team of drivers and vehicles, and bring that team to a Precision terminal.</span></summary>
-        <ul class="ilist">
-          <li>Build and manage your own team of drivers and vehicles</li>
-          <li>Add drivers to your team at one or more terminals</li>
-          <li>Drivers who work on your team are subcontractors</li>
-          <li>A fit if you want to grow a team instead of driving alone</li>
-        </ul>
-        <h4 class="need">What you&rsquo;ll need</h4>
-        <ul class="ilist">
-          <li><b>Onboard your company first:</b> your company must be onboarded before you can build your team</li>
-          <li><b>Personal ID:</b> your name, driver&rsquo;s licence, driver&rsquo;s abstract, background check and a second piece of government-issued photo ID</li>
-          <li><b>Corporation documents:</b> showing you as a shareholder, director or president</li>
-          <li><b>Insurance:</b> $2 million liability, with a certificate of insurance (COI) in the corporation&rsquo;s name. Cargo coverage varies by terminal</li>
-          <li><b>Banking:</b> a void cheque or direct deposit details that match the COI and the corporation</li>
-          <li><b>Workplace coverage:</b> WSIB in Ontario, CNESST in Quebec and WCB in Manitoba</li>
-        </ul>
-      </details>
-    </div>
-    <p class="disc">All Precision driver opportunities are independent contractor relationships, not employment. Pay is per package delivered. Routes, volumes and income are not guaranteed.</p>
   </div>
 </section>
 
@@ -597,7 +597,13 @@ var CONFIG = {
       {n:"Winnipeg", label:"flexNameWpg", flex:true, u:JOBFAIR+"/6fcd5b9ff152d554", fit:"flex", lines:["flexhoursWpg"], chips:["mv", "suv"], applyLabel:"applyFlex", map:"img/maps/winnipeg.webp", utmc:"winnipeg_flex", addr:"Rail Park Way, Rosser, Manitoba", info:true} ]},
     { code:"QC", name:"Quebec", cities:[
       {n:"Montreal", id:"Montreal", u:JOBFAIR+"/17295a28d5fd3ff2", fit:"big", chips:["cv", "mv"], closed:true, map:"img/maps/montreal.webp", info:true},
-      {n:"Quebec City", id:"Quebec City", u:JOBFAIR+"/3b0d9ed353b92bee", fit:"cv_mv", chips:["cv", "mv"], closed:true, info:true} ]}
+      {n:"Quebec City", id:"Quebec City", u:JOBFAIR+"/3b0d9ed353b92bee", fit:"cv_mv", chips:["cv", "mv"], closed:true, info:true} ]},
+    { code:"QCR", prov:"QC", name:"Quebec Rural Locations", brokerOnly:true, noMatch:true, cities:[
+      {n:"Sainte-Sophie", gmap:"Sainte-Sophie, QC", pc:"J5J", fit:"cv_mv_wx", lines:["rural_live"], payKey:"payRural", chips:["cv", "mv"], days:"rural", reqs:true, pending:true, info:true},
+      {n:"Sainte-Adèle", gmap:"Sainte-Adèle, QC", pc:"J8B", fit:"cv_mv_wx", lines:["rural_live"], payKey:"payRural", chips:["cv", "mv"], days:"rural", reqs:true, pending:true, info:true},
+      {n:"Saint-Lin-Laurentides", gmap:"Saint-Lin-Laurentides, QC", pc:"J5M", fit:"cv_mv_wx", lines:["rural_live"], payKey:"payRural", chips:["cv", "mv"], days:"rural", reqs:true, pending:true, info:true},
+      {n:"Saint-Hippolyte", gmap:"Saint-Hippolyte, QC", pc:"J8A", fit:"cv_mv_wx", lines:["rural_live"], payKey:"payRural", chips:["cv", "mv"], days:"rural", reqs:true, pending:true, info:true},
+      {n:"Saint-Sauveur / Prévost", gmap:"Saint-Sauveur, QC", pc:"J0R", fit:"cv_mv_wx", lines:["rural_live"], payKey:"payRural", chips:["cv", "mv"], days:"rural", reqs:true, pending:true, info:true} ]}
   ],
   social: [ {label:"LinkedIn", url:"https://www.linkedin.com/company/precision-parcel-package-deliveries/posts/"} ]
 };
@@ -642,7 +648,7 @@ if (isPeak()) document.getElementById("peak").hidden = false;
 var grid=document.getElementById("prov-grid");
 /* Location picker. Cities come from CONFIG; all wording comes from TXT (this page's language). Province bars start open and close independently. */
 var ASSET = "assets/";
-var TXT = {"loc": ["location", "locations"], "newb": "New", "apply": "Apply to Drive", "applyFlex": "Apply for Flex Routes", "closed": "Applications Closed At This Time", "more": "More info", "less": "Hide info", "pay": "Contract opportunity. Paid per package delivered.", "flexName": "Windsor Flex Routes", "flexNameWpg": "Winnipeg Flex Routes", "flexNameLondon": "London Flex Routes", "flexNameHanover": "Hanover Flex Routes", "flexNameOakville": "Oakville Flex Routes", "flexNamePickering": "Pickering Flex Routes", "flexNameBarrie": "Barrie Flex Routes", "flexNameOrillia": "Orillia Flex Routes", "flexNameOttawa": "Ottawa Flex Routes", "flexAvail": "Flex Routes available", "mapAlt": "Service area map for %s", "opens": "(opens in a new tab)", "fit": {"wx": "A good fit for drivers who are ready for all-weather driving.", "big": "A good fit for drivers with experience driving in a big city.", "cv_mv_suv": "A good fit for drivers with a cargo van, minivan or SUV.", "cv_mv": "A good fit for drivers with a cargo van or minivan.", "cv_mv_wx": "A good fit for drivers with a cargo van or minivan who are ready for all-weather driving.", "mv_suv": "A good fit for drivers with a minivan or SUV.", "flex": "A good fit for drivers who already work an early morning shift."}, "lines": {"flexhours": "Load out between 10 a.m. and 12 p.m. Routes typically wrap up by 4 p.m. to 6 p.m., primarily within Windsor proper.", "flexhoursApprox": "Load out at approximately 10 a.m.", "flexhoursWpg": "Load out between 10 a.m. and 12 p.m. Routes typically wrap up by 4 p.m. to 6 p.m., primarily within Winnipeg proper.", "wpg_area": "Delivery area includes Winnipeg, Brandon and surrounding areas, including Gimli, Beausejour, La Broquerie, Saint Malo, Altona, Morden, Carman and Portage la Prairie."}, "veh": {"cv": "Cargo van", "mv": "Minivan", "suv": "SUV"}, "sec": {"ins": "Insurance coverage", "days": "Days and routes", "veh": "Vehicle types", "area": "Service area", "andmore": "and more", "broker": "To operate as a broker", "ioo": "To operate as an independent owner operator (IOO)"}, "ins": {"liab": "$2 million liability coverage", "cargoLondon": "$10,000 to $15,000 cargo coverage", "cargoVaries": "Cargo coverage varies by terminal"}, "days": {"london": ["The terminal operates 5 days a week", "Weekend routes may be available when there is overflow", "Business line and residential routes", "No routes or locations are guaranteed"], "wpg": ["Routes offered 7 days a week", "No routes or locations are guaranteed"]}, "brokerItems": ["Onboard your company before you build your team", "Personal ID: driver’s licence, abstract, background check and a second piece of government-issued photo ID", "Corporation documents showing you as a shareholder, director or president", "Certificate of insurance (COI) in the corporation’s name", "Void cheque or direct deposit details matching the COI and corporation"], "brokerProv": {"ON": "WSIB coverage required in Ontario", "QC": "CNESST coverage required in Quebec", "MB": "WCB coverage required in Manitoba"}, "iooItems": ["Personal ID: driver’s licence, abstract, background check and a second piece of government-issued photo ID", "Operate under your SIN as a sole proprietor, or a registered business (GST number required)", "Void cheque: business cheque for a registered business, personal cheque for a sole proprietor"], "iooProv": {"ON": "WSIB coverage not required in Ontario", "QC": "CNESST coverage required in Quebec", "MB": "WCB coverage required in Manitoba"}, "iooTax": "You remit your own taxes to the CRA", "towns": {"london": ["London", "St. Mary’s", "Sarnia", "Duart", "Goderich", "Tillsonburg", "Woodstock", "Ingersoll", "Stratford", "Lucan", "St. Thomas", "West Lorne"], "wpg": ["Winnipeg", "Brandon", "Gimli", "Beausejour", "La Broquerie", "Saint Malo", "Altona", "Morden", "Carman", "Portage la Prairie"]}};
+var TXT = {"soon": "Application link coming soon", "payRural": "Contract opportunity for brokers. Paid for each piece delivered.", "reqTitle": "Contract requirements", "reqs": ["Experienced with winter driving", "Proof of good standing with CNESST", "Minivan or cargo van, all-wheel drive preferred", "Backup drivers or staff to cover 7-day service", "A location for freight storage with room for a 5-ton truck to deliver to (it can be somewhere other than home)"], "loc": ["location", "locations"], "newb": "New", "apply": "Apply to Drive", "applyFlex": "Apply for Flex Routes", "closed": "Applications Closed At This Time", "more": "More info", "less": "Hide info", "pay": "Contract opportunity. Paid per package delivered.", "flexName": "Windsor Flex Routes", "flexNameWpg": "Winnipeg Flex Routes", "flexNameLondon": "London Flex Routes", "flexNameHanover": "Hanover Flex Routes", "flexNameOakville": "Oakville Flex Routes", "flexNamePickering": "Pickering Flex Routes", "flexNameBarrie": "Barrie Flex Routes", "flexNameOrillia": "Orillia Flex Routes", "flexNameOttawa": "Ottawa Flex Routes", "flexAvail": "Flex Routes available", "mapAlt": "Service area map for %s", "opens": "(opens in a new tab)", "fit": {"wx": "A good fit for drivers who are ready for all-weather driving.", "big": "A good fit for drivers with experience driving in a big city.", "cv_mv_suv": "A good fit for drivers with a cargo van, minivan or SUV.", "cv_mv": "A good fit for drivers with a cargo van or minivan.", "cv_mv_wx": "A good fit for drivers with a cargo van or minivan who are ready for all-weather driving.", "mv_suv": "A good fit for drivers with a minivan or SUV.", "flex": "A good fit for drivers who already work an early morning shift."}, "lines": {"rural_live": "Drivers must live in the %s postal code area.", "flexhours": "Load out between 10 a.m. and 12 p.m. Routes typically wrap up by 4 p.m. to 6 p.m., primarily within Windsor proper.", "flexhoursApprox": "Load out at approximately 10 a.m.", "flexhoursWpg": "Load out between 10 a.m. and 12 p.m. Routes typically wrap up by 4 p.m. to 6 p.m., primarily within Winnipeg proper.", "wpg_area": "Delivery area includes Winnipeg, Brandon and surrounding areas, including Gimli, Beausejour, La Broquerie, Saint Malo, Altona, Morden, Carman and Portage la Prairie."}, "veh": {"cv": "Cargo van", "mv": "Minivan", "suv": "SUV"}, "sec": {"ins": "Insurance coverage", "days": "Days and routes", "veh": "Vehicle types", "area": "Service area", "andmore": "and more", "broker": "To operate as a broker", "ioo": "To operate as an independent owner operator (IOO)"}, "ins": {"liab": "$2 million liability coverage", "cargoLondon": "$10,000 to $15,000 cargo coverage", "cargoVaries": "Cargo coverage varies by terminal"}, "days": {"rural": ["7 days a week, starting around 9 a.m. (times vary)", "150 to 200 stops a day expected at each location", "Freight drop-off is planned twice a day and can change with weather and other factors"], "london": ["The terminal operates 5 days a week", "Weekend routes may be available when there is overflow", "Business line and residential routes", "No routes or locations are guaranteed"], "wpg": ["Routes offered 7 days a week", "No routes or locations are guaranteed"]}, "brokerItems": ["Onboard your company before you build your team", "Personal ID: driver’s licence, abstract, background check and a second piece of government-issued photo ID", "Corporation documents showing you as a shareholder, director or president", "Certificate of insurance (COI) in the corporation’s name", "Void cheque or direct deposit details matching the COI and corporation"], "brokerProv": {"ON": "WSIB coverage required in Ontario", "QC": "CNESST coverage required in Quebec", "MB": "WCB coverage required in Manitoba"}, "iooItems": ["Personal ID: driver’s licence, abstract, background check and a second piece of government-issued photo ID", "Operate under your SIN as a sole proprietor, or a registered business (GST number required)", "Void cheque: business cheque for a registered business, personal cheque for a sole proprietor"], "iooProv": {"ON": "WSIB coverage not required in Ontario", "QC": "CNESST coverage required in Quebec", "MB": "WCB coverage required in Manitoba"}, "iooTax": "You remit your own taxes to the CRA", "towns": {"london": ["London", "St. Mary’s", "Sarnia", "Duart", "Goderich", "Tillsonburg", "Woodstock", "Ingersoll", "Stratford", "Lucan", "St. Thomas", "West Lorne"], "wpg": ["Winnipeg", "Brandon", "Gimli", "Beausejour", "La Broquerie", "Saint Malo", "Altona", "Morden", "Carman", "Portage la Prairie"]}};
 /* Opens one province bar (used by the banner Flex Routes button, which has to reveal Ontario). */
 function openProv(code){ var b=document.querySelector('#prov-grid button[aria-controls="cities-'+code+'"]'), l=document.getElementById("cities-"+code); if(b&&l){ b.setAttribute("aria-expanded","true"); l.hidden=false; } }
 function openFlexProvs(){ CONFIG.provinces.forEach(function(p){ if(p.cities.some(function(c){ return c.flex; })) openProv(p.code); }); }
@@ -654,7 +660,7 @@ function isec(cls,icon,title,body,wide){ return '<div class="isec '+cls+(wide?' 
 /* More info panel. Insurance, broker and IOO requirements are the same everywhere except the workplace-coverage line (by province). Add terminal facts (days, towns, address) per city in CONFIG. */
 function infoHtml(c,p){
   var S=TXT.sec, h='<div class="isecs">';
-  h+=isec("c1","shield",S.ins,ulHtml([TXT.ins.liab, c.rich?TXT.ins.cargoLondon:TXT.ins.cargoVaries]));
+  h+=isec("c1","shield",S.ins,ulHtml(c.reqs?[TXT.ins.liab]:[TXT.ins.liab, c.rich?TXT.ins.cargoLondon:TXT.ins.cargoVaries]));
   if(c.days) h+=isec("c2","cal",S.days,ulHtml(TXT.days[c.days]));
   if(c.rich && c.chips.length) h+=isec("c3","van",S.veh,chipHtml(c.chips.map(function(k){ return TXT.veh[k]; })));
   if(c.towns||c.map||c.addr){
@@ -663,8 +669,9 @@ function infoHtml(c,p){
     if(c.map) b+='<img class="amap" src="'+ASSET+c.map+'" width="900" height="560" loading="lazy" alt="'+esc(TXT.mapAlt.replace("%s",c.n))+'">';
     h+=isec("c4","pin",S.area,b,true);
   }
-  h+=isec("c5","users",S.broker,ulHtml(TXT.brokerItems.concat([TXT.brokerProv[p.code]])));
-  h+=isec("c6","user",S.ioo,ulHtml(TXT.iooItems.concat([TXT.iooProv[p.code], TXT.iooTax])));
+  if(c.reqs) h+=isec("c3","van",TXT.reqTitle,ulHtml(TXT.reqs),true);
+  h+=isec("c5","users",S.broker,ulHtml(TXT.brokerItems.concat([TXT.brokerProv[p.prov||p.code]])));
+  if(!p.brokerOnly) h+=isec("c6","user",S.ioo,ulHtml(TXT.iooItems.concat([TXT.iooProv[p.code], TXT.iooTax])));
   return h+'</div>';
 }
 /* Application link: keeps the visitor's campaign tags. Flex Routes adds utm_content=<city>_flex (c.utmc) only when the visitor has no utm_content of their own. */
@@ -687,13 +694,14 @@ CONFIG.provinces.forEach(function(p){
     if (cf) card.className+=" hasfair";
     if (cf) h+='<a class="newbadge fairbadge" href="'+esc(cf.rsvp)+'" target="_blank" rel="noopener" data-fair="'+esc(cf.id)+'" aria-label="'+esc(cf.aria)+' '+esc(TXT.opens)+'">'+esc(cf.pill)+'</a>';
     h+='<h3 class="lname">'+esc(c.label?TXT[c.label]:c.n)+'</h3>';
+    if (c.gmap) h+='<iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="'+esc('Map of %s'.replace("%s",c.n))+'" src="https://www.google.com/maps?q='+encodeURIComponent(c.gmap)+'&amp;z=11&amp;hl=en&amp;output=embed"></iframe>';
     if (c.fit) h+='<p class="fit">'+esc(TXT.fit[c.fit])+'</p>';
-    (c.lines||[]).forEach(function(k){ h+='<p class="lline">'+esc(TXT.lines[k])+'</p>'; });
-    h+='<p class="pay">'+esc(TXT.pay)+'</p>';
+    (c.lines||[]).forEach(function(k){ h+='<p class="lline">'+esc(TXT.lines[k].replace("%s",c.pc))+'</p>'; });
+    h+='<p class="pay">'+esc(c.payKey?TXT[c.payKey]:TXT.pay)+'</p>';
     if (c.chips && c.chips.length) h+=chipHtml(c.chips.map(function(k){ return TXT.veh[k]; }));
     h+='<div class="lactions">';
     if (c.info) h+='<button class="btn btn-ghost linfobtn" type="button" aria-expanded="false" aria-controls="info-'+pid+'">'+esc(TXT.more)+'</button>';
-    h+= c.closed ? '<span class="lapply closed" role="note">'+esc(TXT.closed)+'</span>' : '<a class="btn lapply'+(c.flex?' glow':'')+'" href="'+esc(applyHref(c))+'">'+esc(c.applyLabel?TXT[c.applyLabel]:TXT.apply)+'<span class="sr"> '+esc(c.label?TXT[c.label]:c.n)+'</span></a>';
+    h+= c.pending ? '<span class="lapply closed" role="note">'+esc(TXT.soon)+'</span>' : c.closed ? '<span class="lapply closed" role="note">'+esc(TXT.closed)+'</span>' : '<a class="btn lapply'+(c.flex?' glow':'')+'" href="'+esc(applyHref(c))+'">'+esc(c.applyLabel?TXT[c.applyLabel]:TXT.apply)+'<span class="sr"> '+esc(c.label?TXT[c.label]:c.n)+'</span></a>';
     h+='</div>';
     if (c.info) h+='<div class="linfo" id="info-'+pid+'" hidden>'+infoHtml(c,p)+'</div>';
     card.innerHTML=h;
@@ -730,6 +738,7 @@ function openMatch(){ if(mb.getAttribute("aria-expanded")==="true") { mp.scrollI
 function closeMatch(){ mb.setAttribute("aria-expanded","false"); mp.hidden=true; mb.textContent="Request a team here"; }
 mb.addEventListener("click",function(){ if(mb.getAttribute("aria-expanded")==="true") closeMatch(); else openMatch(); });
 CONFIG.provinces.forEach(function(p){
+  if(p.noMatch) return;
   var box=document.createElement("div"), id="mcities-"+p.code;
   box.innerHTML='<button class="prov" type="button" aria-expanded="false" aria-controls="'+id+'"><span>'+p.name+'<small>'+p.cities.filter(function(c){ return !c.flex; }).length+' locations</small></span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="cities" id="'+id+'" hidden></div>';
   var btn=box.querySelector("button"), list=box.querySelector(".cities");

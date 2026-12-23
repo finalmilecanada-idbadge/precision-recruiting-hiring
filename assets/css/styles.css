@@ -242,6 +242,7 @@ ul.check li::before{border-left-color:var(--c-green);border-bottom-color:var(--c
 #prov-grid > div:nth-child(1) .prov{border-left-color:var(--blue)}
 #prov-grid > div:nth-child(2) .prov{border-left-color:var(--c-orange)}
 #prov-grid > div:nth-child(3) .prov{border-left-color:var(--c-pink)}
+#prov-grid > div:nth-child(4) .prov{border-left-color:var(--c-purple)}
 .match{background:var(--tint-lav);border-color:#C8B3FF}
 .tint-sky details{border-left-width:7px}
 .tint-sky details:nth-of-type(6n+1){border-left-color:var(--c-pink)}
@@ -750,3 +751,4 @@ details.dcard > summary:focus-visible{outline:3px solid var(--accent);outline-of
 }
 /* Tile that carries the hiring event badge: room for the badge so it never sits on the city name. */
 .lcard.hasfair{padding-top:34px}
+.gmap{display:block;width:100%;height:190px;border:0;border-radius:10px;margin:4px 0 10px;background:var(--line)}
