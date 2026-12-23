@@ -199,7 +199,6 @@
         <li>Paid for each piece delivered</li>
         <li>Ontario &middot; Manitoba &middot; Quebec</li>
       </ul>
-      <a class="flexbanner" id="flex-banner" href="#locations" hidden><b>NEW FLEX ROUTES</b></a>
     </div>
     <div class="vid">
       <h2 class="slogan">Your Success is Our Success</h2>
@@ -620,8 +619,6 @@ function flexActive(){ return Date.now() <= FLEX_ROUTES_END; }
   if (jf) { if (!act.length) { jf.parentNode.removeChild(jf); } else { jf.innerHTML=act.map(function(f){ return '<span class="jf-item"><span class="jf-msg">'+f.title+': '+f.when+'.</span><i class="dot"></i><a class="cta cta-jf" href="'+f.rsvp+'" target="_blank" rel="noopener" data-peak="jobfair" data-fair="'+f.id+'" aria-label="'+f.aria+' (opens in a new tab)">'+'RSVP '+f.city+'</a><i class="dot"></i></span>'; }).join(""); } }
   /* While the Job Fair is in the banner, the "Apply to Drive" link and the dot after it are taken out. They come back by themselves when the Job Fair part leaves (after JOBFAIR_END). */
   if (jf && jf.parentNode) { var ap=c.querySelector('a[data-peak="apply"]'); if (ap) { var dt=ap.nextElementSibling; if (dt && dt.className==='dot') dt.parentNode.removeChild(dt); ap.parentNode.removeChild(ap); } }
-  /* Flex Routes button in the banner: white pill, only while Flex Routes runs (FLEX_ROUTES_END). */
-  if (flexActive()) { c.insertAdjacentHTML('beforeend','<i class="dot"></i><a class="cta cta-flex" href="#locations" data-peak="flex">NEW FLEX ROUTES</a><i class="dot"></i>'); }
   /* The copies are for the endless loop only: hidden from screen readers and skipped by the Tab key */
   for(var i=0;i<3;i++){
     var k=c.cloneNode(true); k.setAttribute("aria-hidden","true");

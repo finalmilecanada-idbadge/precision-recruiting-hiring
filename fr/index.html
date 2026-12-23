@@ -199,7 +199,6 @@
         <li>Rémunération à la pièce livrée</li>
         <li>Ontario &middot; Manitoba &middot; Québec</li>
       </ul>
-      <a class="flexbanner" id="flex-banner" href="#locations" hidden><b>NOUVEAU : FLEX ROUTES</b></a>
     </div>
     <div class="vid">
       <h2 class="slogan">Votre réussite, c’est aussi la nôtre</h2>
@@ -618,8 +617,6 @@ function flexActive(){ return Date.now() <= FLEX_ROUTES_END; }
   if (jf) { if (!act.length) { jf.parentNode.removeChild(jf); } else { jf.innerHTML=act.map(function(f){ return '<span class="jf-item"><span class="jf-msg">'+f.title+' : '+f.when+'.</span><i class="dot"></i><a class="cta cta-jf" href="'+f.rsvp+'" target="_blank" rel="noopener" data-peak="jobfair" data-fair="'+f.id+'" aria-label="'+f.aria+' (s\u2019ouvre dans un nouvel onglet)">'+'Confirmer \u2013 '+f.city+'</a><i class="dot"></i></span>'; }).join(""); } }
   /* Tant que le salon est dans le bandeau, le lien « candidature » et le point qui le suit sont retirés. Ils reviennent d'eux-mêmes quand la partie « salon » quitte le bandeau (après JOBFAIR_END). */
   if (jf && jf.parentNode) { var ap=c.querySelector('a[data-peak="apply"]'); if (ap) { var dt=ap.nextElementSibling; if (dt && dt.className==='dot') dt.parentNode.removeChild(dt); ap.parentNode.removeChild(ap); } }
-  /* Flex Routes button in the banner: white pill, only while Flex Routes runs (FLEX_ROUTES_END). */
-  if (flexActive()) { c.insertAdjacentHTML('beforeend','<i class="dot"></i><a class="cta cta-flex" href="#locations" data-peak="flex">NOUVEAU : FLEX ROUTES</a><i class="dot"></i>'); }
   /* Les copies servent seulement à la boucle sans fin : cachées des lecteurs d'écran et ignorées par la touche Tab */
   for(var i=0;i<3;i++){
     var k=c.cloneNode(true); k.setAttribute("aria-hidden","true");
