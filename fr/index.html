@@ -917,5 +917,44 @@ if ("IntersectionObserver" in window){
   new IntersectionObserver(function(en){ inLoc=en[0].isIntersecting; upd(); }).observe(loc);
 }
 </script>
+<!-- Falling snow. Turns itself off at midnight Eastern as Dec 28, 2026 begins. -->
+<script>
+(function(){
+  var END=new Date("2026-12-28T05:00:00Z").getTime(); /* midnight Eastern as Dec 28 begins */
+  if(Date.now()>=END || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var c=document.createElement("canvas"), x=c.getContext("2d"), f=[], w, h, last=0;
+  c.id="snow"; c.setAttribute("aria-hidden","true");
+  c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+  document.body.appendChild(c);
+  function size(){ var d=window.devicePixelRatio||1; w=innerWidth; h=innerHeight; c.width=w*d; c.height=h*d; x.setTransform(d,0,0,d,0,0); }
+  size(); addEventListener("resize",size);
+  /* six-armed snowflakes, drawn once and reused: blue with a white edge, and white with a blue-grey edge so it still shows on the light background */
+  function flake(edge,fill){
+    var img=document.createElement("canvas"), g=img.getContext("2d"); img.width=img.height=64; g.translate(32,32); g.lineCap="round";
+    [[edge,8],[fill,4]].forEach(function(st){
+      g.strokeStyle=st[0]; g.lineWidth=st[1];
+      for(var a=0;a<6;a++){ g.beginPath(); g.moveTo(0,0); g.lineTo(0,-27); g.moveTo(-8,-25); g.lineTo(0,-17); g.lineTo(8,-25); g.moveTo(-6,-14); g.lineTo(0,-8); g.lineTo(6,-14); g.stroke(); g.rotate(Math.PI/3); }
+    });
+    return img;
+  }
+  var blue=flake("rgba(255,255,255,.95)","#6fa8ee"), white=flake("#8fb0dd","#ffffff");
+  /* m = how far down the screen a flake gets before melting (0 to 1). Most melt high up, so snow is heavy at the top and light at the bottom. */
+  function melt(){ return 0.15+Math.pow(Math.random(),2)*0.9; }
+  for(var i=0,n=Math.min(130,Math.round(w/11));i<n;i++){ var m=melt(); f.push({x:Math.random()*w, y:Math.random()*m*h, m:m, r:5+Math.random()*7, v:25+Math.random()*45, p:Math.random()*6.3, img:i%2?white:blue}); }
+  function draw(t){
+    if(Date.now()>=END){ c.remove(); return; }
+    var s=Math.min((t-last)/1000,0.05); last=t; x.clearRect(0,0,w,h);
+    var room=document.documentElement.scrollHeight-h, down=room>0?Math.min(1,scrollY/room):0;
+    c.style.opacity=1-0.75*down; /* lighter again as the visitor scrolls towards the bottom of the page */
+    f.forEach(function(k){
+      k.y+=k.v*s; k.p+=s; k.x+=Math.sin(k.p)*15*s;
+      if(k.y>k.m*h){ k.y=-k.r; k.x=Math.random()*w; k.m=melt(); }
+      x.save(); x.globalAlpha=Math.max(0,Math.min(1,(k.m*h-k.y)/80)); x.translate(k.x,k.y); x.rotate(k.p*0.4); x.drawImage(k.img,-k.r,-k.r,k.r*2,k.r*2); x.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
