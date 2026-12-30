@@ -363,3 +363,6 @@ Record every meaningful change (headline, CTA wording, layout, campaign launches
 - Each tile uses its own Flex application link and tags it utm_content=<city>_flex (for example london_flex), same as Windsor
 - Tiles show "Load out at approximately 10 a.m." (Windsor and Winnipeg keep their existing wording) and the Minivan / SUV chips
 - Same take-down as before: all Flex tiles leave by themselves after FLEX_ROUTES_END (Jan 12, 2027)
+
+
+Dec 30, 2026: Republish banner text removal.
